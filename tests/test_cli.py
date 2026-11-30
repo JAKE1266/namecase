@@ -3,6 +3,9 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
+import sys
 import unittest
 
 from namecase.cli import main
@@ -50,6 +53,29 @@ class CliTest(unittest.TestCase):
         code, out, _ = self.run_cli("hello world", "--style", "pascal")
         self.assertEqual(code, 0)
         self.assertEqual(out.strip(), "HelloWorld")
+
+    def test_utf8_output_under_non_utf8_console(self):
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "cp1252:strict"
+        env["PYTHONUTF8"] = "0"
+        result = subprocess.run(
+            [sys.executable, "-m", "namecase", "--help"], env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 0,
+                         result.stderr.decode("utf-8", "replace"))
+        self.assertIn("零依赖", result.stdout.decode("utf-8"))
+
+    def test_utf8_error_under_non_utf8_console(self):
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "cp1252:strict"
+        env["PYTHONUTF8"] = "0"
+        result = subprocess.run(
+            [sys.executable, "-m", "namecase", "!!!"], env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("无法从输入中提取任何词", result.stderr.decode("utf-8"))
 
     def test_empty_input(self):
         code, _, err = self.run_cli("   ")

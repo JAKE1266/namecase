@@ -3,6 +3,17 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式,
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-11-30
+
+### 修复
+- CLI 标准流统一为 UTF-8，非 UTF-8 终端下帮助与错误信息不再抛出编码异常
+- 文档明确 src 布局需先安装或通过 `PYTHONPATH=src` 运行
+
+### 改进
+- CI 改为先构建 wheel/sdist，再在仓库外离线安装真实 wheel 运行三系统 × Python 3.9/3.11/3.13 测试
+- sdist 包含更新日志、完整测试与已安装冒烟脚本
+- 新增 2 项非 UTF-8 终端回归测试，共 29 项测试
+
 ## [1.0.0] - 2026-11-28
 
 ### 新增

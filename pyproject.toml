@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "namecase"
-version = "1.0.0"
+version = "1.0.1"
 description = "namecase —— 零依赖的命名风格转换器:snake / camel / Pascal / kebab / UPPER_SNAKE 互转(纯函数,含缩写词边界识别)"
 readme = "README.md"
 requires-python = ">=3.9"

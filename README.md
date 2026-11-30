@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-27%20passing-success)
+![Tests](https://img.shields.io/badge/tests-29%20passing-success)
 
 ## ✨ 特性
 
@@ -15,17 +15,19 @@
   (`HTTPServer` → http / server);数字粘连保留(`user2`)
 - 🧹 **自动清洗**:标点等非字母数字字符剔除
 - 📤 **`--json`** 结构化输出;`--style` 单风格输出
-- 🧪 **27 个单元测试**(含往返一致性);GitHub Actions 三系统 × 三 Python 版本 CI
+- 🧪 **29 个单元测试**(含往返一致性);GitHub Actions 真实 wheel 三系统 × 三 Python 版本 CI
 - 🛡 **零依赖**,纯函数核心
+- 🧾 **UTF-8 输出**,在非 UTF-8 终端中帮助与错误信息也不再崩溃
 
 ## 📦 安装
 
 ```bash
 git clone https://github.com/JAKE1266/namecase.git
 cd namecase
-python -m namecase --help     # 克隆即用
+python -m pip install .             # 安装为命令(获得 namecase 命令)
+namecase --help
 
-pip install .                 # 或安装为命令(获得 namecase 命令)
+PYTHONPATH=src python -m namecase --help  # 或不安装,直接从源码运行
 ```
 
 ## 🚀 快速上手
@@ -71,11 +73,12 @@ user-name
 
 ```
 namecase/
-├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(三种输入冒烟)
+├── .github/workflows/ci.yml   # CI:真实 wheel 三系统 × Python 3.9-3.13
 ├── src/namecase/
 │   ├── core/convert.py        # 切分 + 五风格转换(纯函数)
 │   └── cli.py                 # 命令行入口
-├── tests/                     # 27 个单元测试(含往返一致性)
+├── tests/                     # 29 个单元测试 + 已安装冒烟
+├── MANIFEST.in                # sdist 清单
 └── pyproject.toml
 ```
 
