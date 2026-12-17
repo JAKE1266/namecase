@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit namecase** — 本仓库保留为历史参考。
+
 # namecase
 
 > 零依赖的命名风格转换器:任意标识符,五种风格一次到位。
